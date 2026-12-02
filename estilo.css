@@ -1,0 +1,134 @@
+* { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #eef3fa; color: #14233d; }
+  header { background: #1f3a63; color: #fff; padding: 24px 16px; text-align: center; }
+  .logo { width: 130px; height: 130px; }
+  header h1 { margin: 0 0 4px; }
+  header p { margin: 0; }
+  main { max-width: 900px; margin: auto; padding: 16px; }
+  #productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .producto, #carrito { background: #fff; border-radius: 12px; padding: 14px; box-shadow: 0 1px 4px #0002; }
+  .producto { text-align: center; }
+  .foto { font-size: 56px; }
+  .foto img { width: 100%; height: 130px; object-fit: cover; border-radius: 8px; }
+  button { cursor: pointer; border: 0; border-radius: 8px; padding: 10px 14px; font-size: 15px; background: #1f3a63; color: #fff; }
+  button:disabled { background: #aaa; cursor: default; }
+  #carrito { margin-top: 20px; }
+  .linea { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #eee; }
+  .linea button { padding: 4px 12px; }
+  #total { font-size: 20px; font-weight: bold; text-align: right; }
+  label { display: block; margin: 8px 0; }
+  input { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; }
+  #enviar { width: 100%; background: #3b6fb6; color: #fff; font-weight: bold; }
+  #enviar:disabled { background: #ccc; }
+
+/* ===== Menú de categorías ===== */
+body { display: grid; grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 100vh; }
+#menu { grid-column: 1; grid-row: 1 / 3; align-self: start; position: sticky; top: 0; height: 100vh; overflow-y: auto; background: #eef3fa; border-right: 1px solid #d5dfec; }
+header { grid-column: 2; grid-row: 1; }
+main { grid-column: 2; grid-row: 2; width: 100%; }
+#menu h2 { margin: 0; padding: 24px 20px; }
+#abrir-menu { display: none; }
+#categorias button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 20px; background: none; color: #14233d; border-left: 4px solid transparent; border-radius: 0; text-align: left; }
+#categorias button span { font-size: 24px; }
+#categorias button.activa { background: #dde6f3; border-left-color: #1f3a63; }
+.producto[hidden] { display: none; }
+
+/* En celular: lista desplegable debajo del bloque azul */
+@media (max-width: 700px) {
+  body { display: block; }
+  #menu { position: static; height: auto; border: 0; padding: 12px 16px 0; background: none; }
+  #menu h2 { display: none; }
+  #abrir-menu { display: flex; gap: 6px; width: 100%; align-items: center; }
+  #abrir-menu span { margin-left: auto; }
+  #categorias { display: none; margin-top: 6px; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px #0002; }
+  #menu.abierto #categorias { display: block; }
+  #categorias button { padding: 12px 16px; }
+}
+
+/* ===== Estado y stock ===== */
+.estado { display: inline-block; padding: 4px 12px; margin-bottom: 8px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+.estado.disponible { background: #dcf5e3; color: #166534; }
+.estado.agotado { background: #fde2e2; color: #991b1b; }
+.stock { font-size: 14px; color: #566580; }
+
+/* ===== Producto ampliado ===== */
+#productos .producto { cursor: pointer; }
+#detalle { width: min(440px, 92vw); max-height: 90vh; padding: 0; border: 0; border-radius: 16px; color: #14233d; }
+#detalle::backdrop { background: #0b1526b3; }
+#detalle .producto { box-shadow: none; padding: 48px 20px 24px; }
+#detalle .foto { font-size: 120px; }
+#detalle .foto img { height: auto; max-height: 50vh; object-fit: contain; }
+#cerrar { position: absolute; top: 10px; right: 10px; }
+
+/* ===== Varias fotos ===== */
+.foto { position: relative; }
+.foto small { display: block; font-size: 13px; color: #566580; }
+.foto .flecha { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; padding: 0; border-radius: 50%; font-size: 22px; opacity: .85; }
+.flecha.anterior { left: 4px; }
+.flecha.siguiente { right: 4px; }
+
+/* ===== Cantidad bien visible ===== */
+#productos .producto.elegido { outline: 3px solid #3b6fb6; }
+.elegidos:not(:empty) { margin: 0 0 10px; padding: 8px; border-radius: 8px; background: #3b6fb6; color: #fff; font-size: 18px; font-weight: bold; }
+#detalle .elegidos { display: none; }
+.linea span:nth-child(2) { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: bold; white-space: nowrap; }
+.linea span:nth-child(2) button { width: 40px; height: 40px; padding: 0; font-size: 22px; }
+#barra-pedido { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; width: min(480px, calc(100% - 32px)); padding: 16px; font-size: 17px; font-weight: bold; box-shadow: 0 4px 16px #0005; z-index: 5; }
+#barra-pedido[hidden] { display: none; }
+body:has(#barra-pedido:not([hidden])) { padding-bottom: 90px; }
+/* ===== Lista del pedido ===== */
+.linea { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(80px, auto); gap: 12px; padding: 14px 0; }
+.nombre-linea strong { display: block; font-size: 18px; line-height: 1.3; }
+.nombre-linea strong::first-letter { text-transform: uppercase; }
+.nombre-linea small { display: block; margin-top: 2px; color: #566580; font-size: 14px; }
+.linea > span:last-child { text-align: right; font-weight: bold; }
+#total small { display: block; font-size: 16px; font-weight: normal; color: #566580; margin-bottom: 4px; }
+@media (max-width: 500px) {
+  .linea { grid-template-columns: 1fr auto; }
+  .nombre-linea { grid-column: 1 / -1; }
+}
+
+/* ===== Datos obligatorios ===== */
+input.falta { border: 2px solid #b91c1c; background: #fef2f2; }
+#aviso { margin: 8px 0; color: #b91c1c; font-weight: bold; }
+#aviso:empty { display: none; }
+
+/* ===== Entrega y vaciar pedido ===== */
+#entrega-opciones { border: 1px solid #ccd6e6; border-radius: 8px; margin: 12px 0; padding: 8px 12px; }
+#entrega-opciones legend { padding: 0 6px; font-weight: bold; }
+.opcion { display: flex; align-items: center; gap: 10px; margin: 6px 0; padding: 8px 0; font-size: 17px; }
+.opcion input { width: 22px; height: 22px; margin: 0; }
+#punto-recogida { margin: 4px 0 0; color: #566580; font-size: 14px; }
+#punto-recogida:empty { display: none; }
+#vaciar { background: none; color: #b91c1c; border: 1px solid #b91c1c; margin-bottom: 10px; }
+#vaciar[hidden] { display: none; }
+
+/* ===== Nota, pie de página y confirmación ===== */
+.nota { margin: -6px 0 12px; color: #566580; font-size: 15px; }
+body { grid-template-rows: auto 1fr auto; }
+#menu { grid-row: 1 / 4; }
+#pie { grid-column: 2; grid-row: 3; margin-top: 24px; padding: 24px 16px; background: #1f3a63; color: #fff; text-align: center; }
+#pie h2 { margin: 0 0 10px; }
+#pie p { margin: 6px 0; }
+#pie .enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; margin-top: 14px; }
+#pie a { color: #fff; font-weight: bold; }
+@media (max-width: 700px) { #pie { margin-top: 24px; } }
+#gracias { width: min(420px, 92vw); padding: 24px 20px; border: 0; border-radius: 16px; color: #14233d; text-align: center; }
+#gracias::backdrop { background: #0b1526b3; }
+#gracias h2 { margin: 0 0 12px; }
+#gracias p { margin: 8px 0; line-height: 1.4; }
+#gracias .boton, #gracias button { display: block; width: 100%; margin-top: 12px; padding: 12px; font-size: 16px; text-align: center; border-radius: 8px; }
+#gracias .boton { background: #3b6fb6; color: #fff; text-decoration: none; font-weight: bold; }
+#gracias button.secundario { background: none; color: #1f3a63; border: 1px solid #1f3a63; }
+
+/* ===== Categoría sin productos ===== */
+#sin-productos { margin: 24px 0; padding: 32px 20px; text-align: center; background: #fff; border-radius: 12px; box-shadow: 0 1px 4px #0002; }
+#sin-productos[hidden] { display: none; }
+#sin-productos h3 { margin: 0 0 8px; font-size: 22px; }
+#sin-productos p { margin: 0; color: #566580; line-height: 1.4; }
+
+/* ===== Precio por unidad y por mayor ===== */
+.precios { display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+.precios span:last-child b { color: #166534; }
+.precios small { color: #566580; }
+.nombre-linea .pista { color: #166534; font-weight: bold; }

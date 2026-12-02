@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La comita nocturna</title>
+<link rel="icon" href="imagenes/logotipo_sinletra_emp.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+
+<header>
+  <img class="logo" src="imagenes/logotipo_sinletra_emp.png" alt="Logo de La comita nocturna">
+  <h1>La comita nocturna</h1>
+  <p>Elige tus productos y haz tu pedido por WhatsApp</p>
+</header>
+
+<nav id="menu">
+  <h2>Categorías</h2>
+  <button id="abrir-menu" aria-expanded="false" aria-controls="categorias">☰ Categorías: <b id="actual">Todo</b> <span>▾</span></button>
+  <div id="categorias"></div>
+</nav>
+
+<main>
+  <div id="productos"></div>
+
+  <section id="carrito">
+    <h2>Tu pedido</h2>
+    <p class="nota">Pregunta por los estilos disponibles por WhatsApp.</p>
+    <div id="lista"></div>
+    <p id="total"></p>
+    <fieldset id="entrega-opciones">
+      <legend>¿Cómo quieres recibirlo?</legend>
+      <label class="opcion"><input type="radio" name="entrega" value="envio" checked> <span>Envío a domicilio (+<span id="precio-envio"></span>)</span></label>
+      <label class="opcion"><input type="radio" name="entrega" value="tienda"> Recoger en tienda (sin costo)</label>
+      <p id="punto-recogida"></p>
+    </fieldset>
+    <label>Tu nombre * <input id="nombre" autocomplete="name"></label>
+    <label>Número de contacto * <input id="contacto" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 1234 5678"></label>
+    <p id="aviso" role="alert"></p>
+    <button id="vaciar" type="button">Vaciar pedido</button>
+    <button id="enviar">Enviar pedido por WhatsApp</button>
+  </section>
+</main>
+
+<footer id="pie">
+  <h2>La comita nocturna</h2>
+  <div id="pie-info"></div>
+</footer>
+
+<dialog id="detalle">
+  <button id="cerrar" aria-label="Cerrar">✕</button>
+  <div id="detalle-contenido"></div>
+</dialog>
+
+<dialog id="gracias">
+  <h2 id="gracias-titulo">¡Gracias por tu pedido!</h2>
+  <p>Se abrió WhatsApp con tu pedido escrito. <b>Solo falta que presiones Enviar</b> en esa conversación.</p>
+  <p>Te responderemos para confirmar disponibilidad, forma de pago y entrega.</p>
+  <a id="reabrir" class="boton" target="_blank" rel="noopener">¿No se abrió? Abrir WhatsApp otra vez</a>
+  <button id="nuevo" type="button">Empezar un pedido nuevo</button>
+  <button id="cerrar-gracias" type="button" class="secundario">Cerrar</button>
+</dialog>
+
+<script src="funciones.js"></script>
+</body>
+</html>
